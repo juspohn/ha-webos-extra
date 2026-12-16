@@ -1,0 +1,119 @@
+{
+ "services": {
+  "move": {
+   "name": "Move pointer",
+   "description": "Move the on-screen pointer by a relative amount (optionally dragging).",
+   "fields": {
+    "dx": {
+     "name": "Horizontal",
+     "description": "Relative horizontal movement."
+    },
+    "dy": {
+     "name": "Vertical",
+     "description": "Relative vertical movement."
+    },
+    "drag": {
+     "name": "Drag",
+     "description": "Keep the button pressed while moving."
+    }
+   }
+  },
+  "click": {
+   "name": "Click",
+   "description": "Click at the current pointer position.",
+   "fields": {}
+  },
+  "scroll": {
+   "name": "Scroll",
+   "description": "Scroll the current view.",
+   "fields": {
+    "dx": {
+     "name": "Horizontal",
+     "description": "Horizontal scroll amount."
+    },
+    "dy": {
+     "name": "Vertical",
+     "description": "Vertical scroll amount."
+    }
+   }
+  },
+  "luna": {
+   "name": "Luna call",
+   "description": "Call a Luna service URI through a hidden system alert.",
+   "fields": {
+    "uri": {
+     "name": "URI",
+     "description": "Luna service URI."
+    },
+    "params": {
+     "name": "Parameters",
+     "description": "Parameters for the call."
+    }
+   }
+  },
+  "set_settings": {
+   "name": "Set system settings",
+   "description": "Write webOS system settings (for example picture settings).",
+   "fields": {
+    "category": {
+     "name": "Category",
+     "description": "Settings category, e.g. picture."
+    },
+    "settings": {
+     "name": "Settings",
+     "description": "Key/value pairs to write."
+    }
+   }
+  },
+  "get_settings": {
+   "name": "Get system settings",
+   "description": "Read webOS system settings and return them as response data.",
+   "fields": {
+    "category": {
+     "name": "Category",
+     "description": "Settings category, e.g. picture."
+    },
+    "keys": {
+     "name": "Keys",
+     "description": "Setting keys to read."
+    }
+   }
+  },
+  "request": {
+   "name": "Raw request",
+   "description": "Send a raw SSAP request and return the response.",
+   "fields": {
+    "uri": {
+     "name": "URI",
+     "description": "SSAP request URI."
+    },
+    "payload": {
+     "name": "Payload",
+     "description": "Optional request payload."
+    }
+   }
+  },
+  "scroll_einstellen": {
+   "name": "Tune scrolling",
+   "description": "Adjust the scroll smoothing at runtime and return the current values.",
+   "fields": {
+    "weg": {
+     "name": "Distance",
+     "description": "Accumulated distance per scroll step."
+    },
+    "schritt": {
+     "name": "Step",
+     "description": "Grid steps sent per scroll."
+    },
+    "takt": {
+     "name": "Interval",
+     "description": "Minimum seconds between scroll steps."
+    },
+    "max": {
+     "name": "Max backlog",
+     "description": "Maximum queued scroll steps."
+    }
+   }
+  }
+ }
+}

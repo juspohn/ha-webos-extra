@@ -1,0 +1,65 @@
+# ha-webos-extra
+
+Home Assistant custom integration `webos_extra` (version 1.0.0): extras for LG webOS TVs that the core `webostv` integration does not offer.
+
+## What it is
+
+A YAML-configured integration without entities that piggybacks on the connection of the core `webostv` integration (no second pairing). It adds a pointer (like the Magic Remote), reading and writing of system settings, and raw SSAP/Luna requests, as Home Assistant services and websocket commands.
+
+## What it does
+
+- Moves the on-screen pointer, clicks and scrolls.
+- Reads webOS system settings through SSAP and writes them through a Luna call that is triggered by an invisible system alert (a known workaround).
+- Smooths pointer and scroll input coming from a phone: accumulated movement is forwarded in small slices every 12 ms, scrolling is rate-limited into calm steps.
+
+## Supported in the current version (1.0.0)
+
+Services (all in the `webos_extra` domain):
+
+| Service | Purpose |
+|---|---|
+| `move` (`dx`, `dy`, optional `drag`) | move the pointer |
+| `click` | click at the pointer |
+| `scroll` (`dy`, optional `dx`) | scroll |
+| `luna` (`uri`, optional `params`) | call a Luna URI via the alert workaround |
+| `set_settings` (`category`, `settings`) | write system settings |
+| `get_settings` (`category`, `keys`) | read system settings (returns a response) |
+| `request` (`uri`, optional `payload`) | raw SSAP request (returns a response) |
+| `scroll_einstellen` (`weg`, `schritt`, `takt`, `max`) | tune scroll smoothing at runtime (the name and field names are German for backwards compatibility: distance, step, interval, max backlog) |
+
+Websocket commands for frontend use: `webos_extra/move`, `webos_extra/click`, `webos_extra/scroll`.
+
+Not supported: several TVs at once (the first connected `webostv` entry is used), a config flow, entities.
+
+## What it adds compared to existing integrations
+
+- The core `webostv` integration provides media player functions and button presses, but no pointer movement, scrolling or settings access.
+- Community projects exist for the pointer part, for example the "LG webOS Remote" HACS card (touchpad and motion pointer) and the touchpad card with a "webOS Pointer Bridge" add-on. They are frontend-oriented; this integration is a backend with services and websocket commands that reuses the existing `webostv` pairing, and it additionally covers system settings and raw requests, which I did not find in those projects.
+
+## Requirements
+
+- Home Assistant with the core `webostv` integration set up for your TV (this integration depends on it).
+- An LG webOS TV reachable by Home Assistant. It was developed against one TV; behaviour on other models and firmware versions has not been verified.
+
+## Installation / setup
+
+This repository is private and is not a default HACS repository, so install manually:
+
+1. Copy the folder `custom_components/webos_extra` into the `custom_components` folder of your Home Assistant configuration.
+2. Add `webos_extra:` to `configuration.yaml`.
+3. Restart Home Assistant.
+
+## Configuration / options
+
+None (an empty config schema). Scroll smoothing defaults can be changed at runtime with `webos_extra.scroll_einstellen` (not persistent across restarts).
+
+## Limitations / known issues
+
+- Relies on the client object kept in the `webostv` config entry's `runtime_data`, an internal detail that may change.
+- Writing settings through the alert workaround may behave differently across firmware versions; luna calls can change TV state, use with care.
+- The TV must be on and connected; otherwise calls fail with "TV is not connected".
+- No automated tests are shipped in this repository.
+
+## License
+
+Not yet specified.
