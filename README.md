@@ -31,7 +31,7 @@ Websocket commands for frontend use: `webos_extra/move`, `webos_extra/click`, `w
 
 Not supported: several TVs at once (the first connected `webostv` entry is used), a config flow, entities.
 
-## What it adds compared to existing integrations
+## Based on / extends
 
 - The core `webostv` integration provides media player functions and button presses, but no pointer movement, scrolling or settings access.
 - Community projects exist for the pointer part, for example the "LG webOS Remote" HACS card (touchpad and motion pointer) and the touchpad card with a "webOS Pointer Bridge" add-on. They are frontend-oriented; this integration is a backend with services and websocket commands that reuses the existing `webostv` pairing, and it additionally covers system settings and raw requests, which I did not find in those projects.
@@ -41,24 +41,37 @@ Not supported: several TVs at once (the first connected `webostv` entry is used)
 - Home Assistant with the core `webostv` integration set up for your TV (this integration depends on it).
 - An LG webOS TV reachable by Home Assistant. It was developed against one TV; behaviour on other models and firmware versions has not been verified.
 
-## Installation / setup
+## Installation
 
 This repository is private and is not a default HACS repository, so install manually:
 
 1. Copy the folder `custom_components/webos_extra` into the `custom_components` folder of your Home Assistant configuration.
-2. Add `webos_extra:` to `configuration.yaml`.
-3. Restart Home Assistant.
+2. Restart Home Assistant after the next step.
 
-## Configuration / options
+## Setup
 
-None (an empty config schema). Scroll smoothing defaults can be changed at runtime with `webos_extra.scroll_einstellen` (not persistent across restarts).
+Add `webos_extra:` to `configuration.yaml` and restart Home Assistant.
 
-## Limitations / known issues
+There are no options: None (an empty config schema). Scroll smoothing defaults can be changed at runtime with `webos_extra.scroll_einstellen` (not persistent across restarts).
+
+## Known limits
 
 - Relies on the client object kept in the `webostv` config entry's `runtime_data`, an internal detail that may change.
 - Writing settings through the alert workaround may behave differently across firmware versions; luna calls can change TV state, use with care.
 - The TV must be on and connected; otherwise calls fail with "TV is not connected".
 - No automated tests are shipped in this repository.
+
+## Update
+
+Install a newer release: replace the whole folder `custom_components/webos_extra` with the one from the release tag (delete files that no longer exist) and restart Home Assistant. Read `CHANGELOG.md` first.
+
+## Rollback
+
+Install an older release tag the same way (replace the whole folder, restart). Take a backup of your Home Assistant configuration before updating; if a newer version changed stored data, restore that backup.
+
+## Removal
+
+Remove `webos_extra:` from `configuration.yaml`, delete the folder `custom_components/webos_extra` and restart Home Assistant. No data is stored.
 
 ## License
 
