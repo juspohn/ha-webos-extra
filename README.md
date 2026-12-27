@@ -61,6 +61,10 @@ There are no options: None (an empty config schema). Scroll smoothing defaults c
 - The TV must be on and connected; otherwise calls fail with "TV is not connected".
 - No automated tests are shipped in this repository.
 
+## Credentials
+
+No credentials of its own are needed and none are stored. The integration has no setup dialog (it is enabled with `webos_extra:` in `configuration.yaml`) and reuses the pairing of the core `webostv` integration, which you set up in Home Assistant (config flow of `webostv`). This repository contains no secrets.
+
 ## Update
 
 Install a newer release: replace the whole folder `custom_components/webos_extra` with the one from the release tag (delete files that no longer exist) and restart Home Assistant. Read `CHANGELOG.md` first.
