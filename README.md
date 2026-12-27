@@ -79,4 +79,4 @@ Remove `webos_extra:` from `configuration.yaml`, delete the folder `custom_compo
 
 ## License
 
-Not yet specified.
+MIT License. See the [LICENSE](LICENSE) file.
