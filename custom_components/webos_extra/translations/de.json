@@ -1,0 +1,119 @@
+{
+ "services": {
+  "move": {
+   "name": "Zeiger bewegen",
+   "description": "Bewegt den Zeiger auf dem Bildschirm um einen relativen Betrag (optional mit gedrückter Taste).",
+   "fields": {
+    "dx": {
+     "name": "Horizontal",
+     "description": "Relative horizontale Bewegung."
+    },
+    "dy": {
+     "name": "Vertikal",
+     "description": "Relative vertikale Bewegung."
+    },
+    "drag": {
+     "name": "Ziehen",
+     "description": "Taste während der Bewegung gedrückt halten."
+    }
+   }
+  },
+  "click": {
+   "name": "Klicken",
+   "description": "Klickt an der aktuellen Zeigerposition.",
+   "fields": {}
+  },
+  "scroll": {
+   "name": "Scrollen",
+   "description": "Scrollt die aktuelle Ansicht.",
+   "fields": {
+    "dx": {
+     "name": "Horizontal",
+     "description": "Horizontale Scrollmenge."
+    },
+    "dy": {
+     "name": "Vertikal",
+     "description": "Vertikale Scrollmenge."
+    }
+   }
+  },
+  "luna": {
+   "name": "Luna-Aufruf",
+   "description": "Ruft eine Luna-Dienst-URI über eine unsichtbare Systemmeldung auf.",
+   "fields": {
+    "uri": {
+     "name": "URI",
+     "description": "Luna-Dienst-URI."
+    },
+    "params": {
+     "name": "Parameter",
+     "description": "Parameter für den Aufruf."
+    }
+   }
+  },
+  "set_settings": {
+   "name": "Systemeinstellungen schreiben",
+   "description": "Schreibt webOS-Systemeinstellungen (zum Beispiel Bildeinstellungen).",
+   "fields": {
+    "category": {
+     "name": "Kategorie",
+     "description": "Einstellungskategorie, z. B. picture."
+    },
+    "settings": {
+     "name": "Einstellungen",
+     "description": "Zu schreibende Schlüssel-Wert-Paare."
+    }
+   }
+  },
+  "get_settings": {
+   "name": "Systemeinstellungen lesen",
+   "description": "Liest webOS-Systemeinstellungen und gibt sie als Antwortdaten zurück.",
+   "fields": {
+    "category": {
+     "name": "Kategorie",
+     "description": "Einstellungskategorie, z. B. picture."
+    },
+    "keys": {
+     "name": "Schlüssel",
+     "description": "Zu lesende Einstellungsschlüssel."
+    }
+   }
+  },
+  "request": {
+   "name": "Rohanfrage",
+   "description": "Sendet eine rohe SSAP-Anfrage und gibt die Antwort zurück.",
+   "fields": {
+    "uri": {
+     "name": "URI",
+     "description": "SSAP-Anfrage-URI."
+    },
+    "payload": {
+     "name": "Nutzdaten",
+     "description": "Optionale Nutzdaten der Anfrage."
+    }
+   }
+  },
+  "scroll_einstellen": {
+   "name": "Scrollen abstimmen",
+   "description": "Stellt die Scroll-Glättung zur Laufzeit ein und gibt die aktuellen Werte zurück.",
+   "fields": {
+    "weg": {
+     "name": "Strecke",
+     "description": "Aufgelaufene Strecke pro Scrollschritt."
+    },
+    "schritt": {
+     "name": "Schritt",
+     "description": "Rasterschritte pro Scroll."
+    },
+    "takt": {
+     "name": "Takt",
+     "description": "Mindestabstand in Sekunden zwischen Scrollschritten."
+    },
+    "max": {
+     "name": "Maximaler Rückstau",
+     "description": "Maximal wartende Scrollschritte."
+    }
+   }
+  }
+ }
+}

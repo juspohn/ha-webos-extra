@@ -1,6 +1,6 @@
 # ha-webos-extra
 
-Home Assistant custom integration `webos_extra` (version 1.0.0): extras for LG webOS TVs that the core `webostv` integration does not offer.
+Home Assistant custom integration `webos_extra` (version 1.0.1): extras for LG webOS TVs that the core `webostv` integration does not offer.
 
 ## What it is
 
@@ -12,7 +12,7 @@ A YAML-configured integration without entities that piggybacks on the connection
 - Reads webOS system settings through SSAP and writes them through a Luna call that is triggered by an invisible system alert (a known workaround).
 - Smooths pointer and scroll input coming from a phone: accumulated movement is forwarded in small slices every 12 ms, scrolling is rate-limited into calm steps.
 
-## Supported in the current version (1.0.0)
+## Supported in the current version (1.0.1)
 
 Services (all in the `webos_extra` domain):
 
@@ -43,10 +43,12 @@ Not supported: several TVs at once (the first connected `webostv` entry is used)
 
 ## Installation
 
-This repository is private and is not a default HACS repository, so install manually:
+Via HACS (custom repository):
 
-1. Copy the folder `custom_components/webos_extra` into the `custom_components` folder of your Home Assistant configuration.
-2. Restart Home Assistant after the next step.
+1. In HACS open the menu -> Custom repositories, add `https://github.com/juspohn/ha-webos-extra` with type "Integration".
+2. Install it from HACS and restart Home Assistant.
+
+Manual: copy the folder `custom_components/webos_extra` of this repository into the `custom_components` folder of your Home Assistant configuration and restart Home Assistant.
 
 ## Setup
 
@@ -60,6 +62,7 @@ There are no options: None (an empty config schema). Scroll smoothing defaults c
 - Writing settings through the alert workaround may behave differently across firmware versions; luna calls can change TV state, use with care.
 - The TV must be on and connected; otherwise calls fail with "TV is not connected".
 - No automated tests are shipped in this repository.
+- Translations: English (base) and German (service names and descriptions).
 
 ## Credentials
 

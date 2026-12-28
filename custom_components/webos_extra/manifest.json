@@ -1,7 +1,7 @@
 {
   "domain": "webos_extra",
   "name": "webOS Extra (pointer and picture settings)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "documentation": "https://github.com/juspohn/ha-webos-extra",
   "dependencies": [
     "webostv"

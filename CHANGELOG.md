@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1
+
+No functional change.
+
+- Added `translations/de.json` (German service texts); keys identical to `en.json` / `strings.json`.
+- Repository is now public with an MIT license; README installation via HACS custom repository or manual copy.
+- The service `scroll_einstellen` keeps its German name and field names (`weg`, `schritt`, `takt`, `max`) for backwards compatibility.
+
 ## 1.0.0
 
 First release.
